@@ -1,0 +1,75 @@
+﻿@model MidEvidence1.Models.Student
+
+@{
+    ViewBag.Title = "Edit";
+}
+
+<h2>Edit</h2>
+@using (Html.BeginForm("Edit", "Student", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="form-horizontal">
+        <h4>Student</h4>
+        <hr />
+        @Html.HiddenFor(model => model.Stu_id)
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.Stu_name, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.Stu_name, new { @class = "form-control", type = "text" })
+                @Html.ValidationMessageFor(model => model.Stu_name, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Age, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.Age, new { @class = "form-control", type = "number" })
+                @Html.ValidationMessageFor(model => model.Age, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.DateOfBirth, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @*@Html.TextBox("dateOfBirth", Model.DateOfBirth.ToString("yyyy-MM-dd"), new { @class = "form-control", type = "date" })*@
+                @Html.TextBox("dateOfBirth", Model.DateOfBirth,("yyyy-MM-dd"), new { @class = "form-control", type = "date" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MorningShift, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <div class="checkbox">
+                    @Html.CheckBoxFor(model => model.MorningShift)
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Picture, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <img src="@Model.Picture" alt="Student Picture" width="100" height="100" />
+                @Html.TextBoxFor(model => model.PictureFile, new { @class = "form-control", type = "file" })
+                @Html.HiddenFor(model => model.Picture)
+            </div>
+        </div>
+        <div>
+            <div>
+                @Html.ActionLink("Add More", "", null, new { id = "admore" })
+            </div>
+            <div id="con">
+                @foreach (var ami in Model.Admissions)
+                {
+                    @Html.Action("AddNewSubject", "Student", new { id = ami.Sub_id })
+                }
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Edit" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index", "Student")
+</div>

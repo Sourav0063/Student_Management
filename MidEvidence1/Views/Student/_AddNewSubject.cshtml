@@ -1,0 +1,12 @@
+﻿
+@model MidEvidence1.Models.Subject
+<div id="rc">
+    <div>
+        @Html.DropDownListFor(s => s.Sub_id, ViewBag.subject as SelectList, "--- Select Subject ---", new { @class = "form-control" })
+        @Html.ValidationMessageFor(s => s.Sub_id, "", new { @class = "text-danger" })
+    </div>
+    <div>
+        <button type="button" id="remove" class="btn btn-danger">Remove</button>
+    </div>
+</div>
+

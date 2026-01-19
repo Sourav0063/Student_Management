@@ -1,0 +1,86 @@
+﻿@model IEnumerable<MidEvidence1.Models.Student>
+@{
+    ViewBag.Title = "Index";
+}
+<h2>Index</h2>
+<section>
+    @Html.ActionLink("Create", "Create")
+    <table class="table text-center">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(a => a.Stu_id)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(a => a.Stu_name)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(a => a.Age)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(a => a.MorningShift)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(a => a.Picture)
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+             {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(m => s.Stu_id)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => s.Stu_name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => s.Age)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => s.MorningShift)
+                    </td>
+                    <td>
+                        <img src="@s.Picture" width="70" height="70" />
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6">
+                        <table class="table table-active text-center">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        @Html.Label("Subject id")
+                                    </th>
+                                    <th>
+                                        @Html.Label("Subject name")
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var sub in s.Admissions)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(m => sub.Subject.Sub_id)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(m => sub.Subject.Sub_name)
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="12">
+                        @Html.ActionLink("Edit", "Edit", new { id = s.Stu_id })
+                        @Html.ActionLink("Delete", "Delete", new { id = s.Stu_id })
+                    </td>
+                </tr>
+             }
+        </tbody>
+    </table>
+</section>
